@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>一次函数 · 互动课堂</title>
+  <!-- 使用 Inter 字体，干净现代 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: #f8fafc;
+      color: #0b1a33;
+      padding: 20px 16px 40px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app {
+      max-width: 720px;
+      width: 100%;
+    }
+
+    /* 卡片 & 通用 */
+    .card {
+      background: white;
+      border-radius: 32px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 30px rgba(0, 20, 50, 0.06);
+      margin-bottom: 20px;
+      transition: box-shadow 0.2s;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title .emoji-badge {
+      background: #eef2ff;
+      padding: 4px 12px 4px 10px;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #1e4f8a;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, #dbeafe, transparent);
+      margin: 18px 0 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #1a4f8b;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      box-shadow: 0 4px 8px rgba(26, 79, 139, 0.15);
+      min-height: 52px;
+      width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #1a4f8b;
+      box-shadow: none;
+      border: 2px solid #dbeafe;
+    }
+
+    .btn-outline:active {
+      background: #f0f7ff;
+    }
+
+    .btn-success {
+      background: #0f7b3a;
+      box-shadow: 0 4px 8px rgba(15, 123, 58, 0.15);
+    }
+
+    /* 讲解区 */
+    .concept-box {
+      background: #f1f6fe;
+      padding: 18px 16px;
+      border-radius: 24px;
+      border-left: 5px solid #1a4f8b;
+      margin: 12px 0 16px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .highlight {
+      background: #fef9c3;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: 500;
+    }
+
+    .formula {
+      background: #0b1a33;
+      color: #f0f9ff;
+      padding: 14px 18px;
+      border-radius: 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.4rem;
+      text-align: center;
+      margin: 12px 0;
+      letter-spacing: 1px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* 例题 & 练习 */
+    .example-box {
+      background: #fafcff;
+      border-radius: 20px;
+      padding: 18px 16px;
+      border: 1px solid #e9edf4;
+      margin: 12px 0;
+    }
+
+    .example-box .q {
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .example-box .a {
+      color: #1a4f8b;
+      font-weight: 500;
+      background: #eef4ff;
+      padding: 6px 14px;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    .input-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .input-group input {
+      flex: 1;
+      min-width: 100px;
+      padding: 14px 16px;
+      border-radius: 60px;
+      border: 2px solid #dce3ec;
+      font-size: 1rem;
+      background: white;
+      transition: 0.15s;
+      min-height: 52px;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #1a4f8b;
+      box-shadow: 0 0 0 4px rgba(26, 79, 139, 0.12);
+    }
+
+    .input-group .btn {
+      flex: 0 1 auto;
+      width: auto;
+      padding: 12px 24px;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border-radius: 40px;
+      font-weight: 500;
+      background: #f1f5f9;
+    }
+
+    .feedback.correct {
+      background: #dcfce7;
+      color: #0b5e2e;
+    }
+
+    .feedback.wrong {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* 小游戏 - 匹配 */
+    .game-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .game-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 40px;
+      gap: 10px;
+    }
+
+    .game-row .expr {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .game-row select {
+      padding: 10px 16px;
+      border-radius: 60px;
+      border: 2px solid #dce3ec;
+      background: white;
+      font-size: 1rem;
+      min-width: 110px;
+      min-height: 48px;
+    }
+
+    .game-row select:focus {
+      outline: none;
+      border-color: #1a4f8b;
+    }
+
+    .game-result {
+      margin-top: 12px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* 小标签 */
+    .tag {
+      display: inline-block;
+      background: #dbeafe;
+      border-radius: 40px;
+      padding: 2px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #1a4f8b;
+      letter-spacing: 0.3px;
+    }
+
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-1 { margin-bottom: 8px; }
+    .flex { display: flex; }
+    .flex-center { align-items: center; gap: 8px; }
+    .gap-2 { gap: 10px; }
+    .text-center { text-align: center; }
+    .text-muted { color: #5b6f8c; }
+
+    @media (max-width: 480px) {
+      .card { padding: 20px 14px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .game-row { flex-direction: column; align-items: stretch; }
+      .game-row select { width: 100%; }
+    }
+
+    /* 小游戏进度 */
+    .progress-dots {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin: 10px 0 4px;
+    }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 20px;
+      background: #dce3ec;
+      transition: 0.2s;
+    }
+    .dot.done {
+      background: #1a4f8b;
+    }
+    .dot.wrong-dot {
+      background: #dc2626;
+    }
+  </style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- 头部 -->
+  <div style="margin-bottom: 20px;">
+    <h1 style="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px;">
+      <span>📐 一次函数</span>
+      <span style="font-size: 0.9rem; background: #eef2ff; padding: 4px 14px; border-radius: 40px; font-weight: 500;">互动课堂</span>
+    </h1>
+    <p style="color: #3d5775; margin-top: 4px;">理解 · 练习 · 小挑战</p>
+  </div>
+
+  <!-- ========= 讲解区 ========= -->
+  <div class="card">
+    <div class="card-title">
+      <span>📖 核心概念</span>
+      <span class="emoji-badge">y = kx + b</span>
+    </div>
+    <div class="concept-box">
+      <strong>一次函数</strong> 是形如 <span class="highlight">y = kx + b</span> 的函数（k≠0）。<br>
+      图像是一条 <span class="highlight">直线</span>，k 决定倾斜方向，b 决定与 y 轴的交点。
+    </div>
+    <div class="formula">y = 2x + 3</div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; font-size: 0.95rem;">
+      <span><span style="background:#eef2ff; padding:2px 10px; border-radius:30px;">k = 2</span>  ↗ 上升</span>
+      <span><span style="background:#eef2ff; padding:2px 10px; border-radius:30px;">b = 3</span>  (0,3) 点</span>
+    </div>
+  </div>
+
+  <!-- ========= 例题区 ========= -->
+  <div class="card">
+    <div class="card-title">
+      <span>✏️ 例题</span>
+      <span class="emoji-badge">试一试</span>
+    </div>
+
+    <div class="example-box">
+      <div class="q">📌 已知一次函数 y = 3x - 4，求当 x = 5 时，y 的值。</div>
+      <div style="margin-top: 10px;">
+        <button class="btn btn-outline" style="width: auto; padding: 8px 24px;" id="showExampleAnswer">显示答案</button>
+      </div>
+      <div id="exampleAnswer" style="margin-top: 12px; display: none; background: #e6f0ff; padding: 12px 16px; border-radius: 40px;">
+        <strong>解：</strong> 代入 x = 5 → y = 3×5 − 4 = 15 − 4 = <span style="font-weight: 700; color:#1a4f8b;">11</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= 练习区 ========= -->
+  <div class="card">
+    <div class="card-title">
+      <span>🧮 练习</span>
+      <span class="emoji-badge">立即挑战</span>
+    </div>
+    <div id="practiceArea">
+      <p style="font-weight: 500; margin-bottom: 6px;" id="practiceQuestion">已知 y = 2x + 5，当 x = 4 时，y = ?</p>
+      <div class="input-group">
+        <input type="number" id="practiceInput" placeholder="输入数字" step="any">
+        <button class="btn" id="practiceSubmit">提交</button>
+      </div>
+      <div id="practiceFeedback" class="feedback" style="margin-top: 10px;">💡 输入答案，点击提交</div>
+    </div>
+    <div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">
+      <button class="btn btn-outline" style="width: auto; padding: 8px 20px;" id="nextPractice">下一题 ➜</button>
+      <span style="align-self: center; font-size: 0.9rem; color: #5b6f8c;" id="practiceCounter">1 / 5</span>
+    </div>
+  </div>
+
+  <!-- ========= 小游戏：匹配 ========= -->
+  <div class="card">
+    <div class="card-title">
+      <span>🎮 匹配挑战</span>
+      <span class="emoji-badge">k 与 b</span>
+    </div>
+    <p style="margin-bottom: 12px; color: #2b4a6b;">将函数与对应的 <strong>斜率 k</strong> 配对</p>
+    <div id="gameContainer">
+      <!-- JS 动态渲染 -->
+    </div>
+    <div class="progress-dots" id="gameDots"></div>
+    <div id="gameResult" class="game-result" style="margin-top: 8px;"></div>
+    <button class="btn btn-outline" id="resetGame" style="margin-top: 10px;">🔄 重新挑战</button>
+  </div>
+
+  <!-- 页脚 -->
+  <div style="text-align: center; font-size: 0.85rem; color: #8aa0bc; margin-top: 20px;">
+    ⚡ 一次函数 · 互动学习
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---- 练习数据 ----
+    const practicePool = [
+      { q: '已知 y = 2x + 5，当 x = 4 时，y = ?', k: 2, b: 5, x: 4, answer: 13 },
+      { q: '已知 y = -3x + 7，当 x = 2 时，y = ?', k: -3, b: 7, x: 2, answer: 1 },
+      { q: '已知 y = 0.5x - 2，当 x = 6 时，y = ?', k: 0.5, b: -2, x: 6, answer: 1 },
+      { q: '已知 y = 4x + 1，当 x = 3 时，y = ?', k: 4, b: 1, x: 3, answer: 13 },
+      { q: '已知 y = -x + 8，当 x = 5 时，y = ?', k: -1, b: 8, x: 5, answer: 3 },
+    ];
+    let practiceIndex = 0;
+    let practiceCorrect = 0;
+
+    // ---- 游戏数据 ----
+    // 每个对象: { expr: "y = 2x + 1", correctK: 2, options: [1,2,3,4] } 
+    const gameQuestions = [
+      { expr: 'y = 2x + 3', correctK: 2, options: [1, 2, 3, 4] },
+      { expr: 'y = -x + 5', correctK: -1, options: [-2, -1, 0, 1] },
+      { expr: 'y = 0.5x - 1', correctK: 0.5, options: [0.2, 0.5, 1, 2] },
+      { expr: 'y = 4x - 2', correctK: 4, options: [2, 3, 4, 5] },
+      { expr: 'y = -2x + 7', correctK: -2, options: [-3, -2, -1, 0] },
+    ];
+
+    let gameIndex = 0;
+    let gameScore = 0;
+    let gameSelections = []; // 存储每道题选择的值
+
+    // DOM refs
+    const practiceQuestion = document.getElementById('practiceQuestion');
+    const practiceInput = document.getElementById('practiceInput');
+    const practiceSubmit = document.getElementById('practiceSubmit');
+    const practiceFeedback = document.getElementById('practiceFeedback');
+    const nextPracticeBtn = document.getElementById('nextPractice');
+    const practiceCounter = document.getElementById('practiceCounter');
+    const gameContainer = document.getElementById('gameContainer');
+    const gameDots = document.getElementById('gameDots');
+    const gameResult = document.getElementById('gameResult');
+    const resetGameBtn = document.getElementById('resetGame');
+    const showExampleBtn = document.getElementById('showExampleAnswer');
+    const exampleAnswerDiv = document.getElementById('exampleAnswer');
+
+    // ---- 例题显示 ----
+    showExampleBtn.addEventListener('click', function() {
+      if (exampleAnswerDiv.style.display === 'none') {
+        exampleAnswerDiv.style.display = 'block';
+        showExampleBtn.textContent = '隐藏答案';
+      } else {
+        exampleAnswerDiv.style.display = 'none';
+        showExampleBtn.textContent = '显示答案';
+      }
+    });
+
+    // ---- 练习逻辑 ----
+    function loadPractice(index) {
+      const data = practicePool[index % practicePool.length];
+      practiceQuestion.textContent = data.q;
+      practiceInput.value = '';
+      practiceFeedback.className = 'feedback';
+      practiceFeedback.textContent = '✏️ 输入答案，点击提交';
+      practiceCounter.textContent = `${index + 1} / ${practicePool.length}`;
+      // 重置提交状态
+      practiceSubmit.disabled = false;
+      practiceSubmit.textContent = '提交';
+    }
+
+    function checkPractice() {
+      const val = parseFloat(practiceInput.value);
+      if (isNaN(val)) {
+        practiceFeedback.className = 'feedback wrong';
+        practiceFeedback.textContent = '⚠️ 请输入有效数字';
+        return;
+      }
+      const data = practicePool[practiceIndex % practicePool.length];
+      const isCorrect = Math.abs(val - data.answer) < 0.001;
+      if (isCorrect) {
+        practiceFeedback.className = 'feedback correct';
+        practiceFeedback.textContent = '✅ 完全正确！';
+        practiceCorrect++;
+      } else {
+        practiceFeedback.className = 'feedback wrong';
+        practiceFeedback.textContent = `❌ 再想想，正确答案是 ${data.answer}`;
+      }
+      practiceSubmit.disabled = true;
+      practiceSubmit.textContent = '已作答';
+    }
+
+    function nextPractice() {
+      practiceIndex = (practiceIndex + 1) % practicePool.length;
+      loadPractice(practiceIndex);
+      // 如果全部完成（5题），显示鼓励
+      if (practiceIndex === 0) {
+        // 一轮完成
+        const total = practicePool.length;
+        const msg = practiceCorrect === total ? '🎉 太棒啦！全部正确！' :
+          `👍 正确 ${practiceCorrect}/${total}，继续加油！`;
+        practiceFeedback.className = 'feedback';
+        practiceFeedback.textContent = msg + ' 新的一轮开始！';
+        practiceCorrect = 0;
+      }
+    }
+
+    // 绑定练习事件
+    practiceSubmit.addEventListener('click', checkPractice);
+    nextPracticeBtn.addEventListener('click', nextPractice);
+    practiceInput.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        if (!practiceSubmit.disabled) checkPractice();
+        else nextPractice();
+      }
+    });
+
+    // 初始化练习
+    loadPractice(0);
+
+    // ---- 游戏渲染 ----
+    function renderGame() {
+      if (gameIndex >= gameQuestions.length) {
+        // 游戏结束
+        const total = gameQuestions.length;
+        const correctCount = gameSelections.filter((sel, idx) => sel === gameQuestions[idx].correctK).length;
+        let msg = '';
+        if (correctCount === total) msg = '🏆 完美匹配！你已掌握斜率！';
+        else if (correctCount >= total - 1) msg = '🌟 非常棒，再练练就完美了！';
+        else msg = `💪 正确 ${correctCount}/${total}，重新挑战吧！`;
+        gameResult.innerHTML = `<span style="background:#eef2ff; padding:8px 24px; border-radius:40px;">${msg}</span>`;
+        gameContainer.innerHTML = `<div style="text-align:center; padding:20px 0; color:#3d5775;">🎯 已完成所有匹配！点击「重新挑战」再来一次</div>`;
+        renderDots();
+        return;
+      }
+
+      const q = gameQuestions[gameIndex];
+      const selected = gameSelections[gameIndex] !== undefined ? gameSelections[gameIndex] : '';
+
+      let optionsHtml = q.options.map(opt => {
+        const sel = (selected === opt) ? 'selected' : '';
+        return `<option value="${opt}" ${sel}>${opt}</option>`;
+      }).join('');
+
+      // 如果已经选过，显示反馈
+      let feedbackHtml = '';
+      if (gameSelections[gameIndex] !== undefined) {
+        const isCorrect = gameSelections[gameIndex] === q.correctK;
+        feedbackHtml = `<div style="margin-top:6px; font-weight:500; color:${isCorrect ? '#0f7b3a' : '#991b1b'};">
+          ${isCorrect ? '✅ 正确！' : '❌ 再想想，斜率是 ' + q.correctK}
+        </div>`;
+      }
+
+      gameContainer.innerHTML = `
+        <div class="game-row">
+          <span class="expr">${q.expr}</span>
+          <span style="font-size:0.9rem; color:#3d5775;">斜率 k =</span>
+          <select id="gameSelect" ${gameSelections[gameIndex] !== undefined ? 'disabled' : ''}>
+            <option value="">选择</option>
+            ${optionsHtml}
+          </select>
+        </div>
+        ${feedbackHtml}
+        <div style="margin-top:10px;">
+          <button class="btn" id="gameSubmitBtn" ${gameSelections[gameIndex] !== undefined ? 'disabled' : ''}>确认匹配</button>
+        </div>
+      `;
+
+      // 绑定事件
+      const selectEl = document.getElementById('gameSelect');
+      const submitBtn = document.getElementById('gameSubmitBtn');
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', function() {
+          const val = parseFloat(selectEl.value);
+          if (isNaN(val)) {
+            gameResult.textContent = '⚠️ 请选择一个选项';
+            return;
+          }
+          gameSelections[gameIndex] = val;
+          renderGame();
+          renderDots();
+          // 检查是否全部完成
+          if (gameSelections.length === gameQuestions.length && gameSelections.every(v => v !== undefined)) {
+            // 自动结算
+            const correctCount = gameSelections.filter((sel, idx) => sel === gameQuestions[idx].correctK).length;
+            const total = gameQuestions.length;
+            let msg = '';
+            if (correctCount === total) msg = '🏆 完美匹配！你已掌握斜率！';
+            else if (correctCount >= total - 1) msg = '🌟 非常棒，再练练就完美了！';
+            else msg = `💪 正确 ${correctCount}/${total}，重新挑战吧！`;
+            gameResult.innerHTML = `<span style="background:#eef2ff; padding:8px 24px; border-radius:40px;">${msg}</span>`;
+          }
+        });
+      }
+
+      // 回车支持
+      if (selectEl) {
+        selectEl.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (submitBtn) submitBtn.click();
+          }
+        });
+      }
+
+      renderDots();
+    }
+
+    function renderDots() {
+      const total = gameQuestions.length;
+      let html = '';
+      for (let i = 0; i < total; i++) {
+        let cls = 'dot';
+        if (gameSelections[i] !== undefined) {
+          const isCorrect = gameSelections[i] === gameQuestions[i].correctK;
+          cls += isCorrect ? ' done' : ' wrong-dot';
+        }
+        html += `<div class="${cls}"></div>`;
+      }
+      gameDots.innerHTML = html;
+    }
+
+    function resetGame() {
+      gameIndex = 0;
+      gameScore = 0;
+      gameSelections = [];
+      gameResult.innerHTML = '';
+      renderGame();
+      renderDots();
+    }
+
+    // 初始化游戏
+    resetGameBtn.addEventListener('click', resetGame);
+
+    // 首次渲染
+    renderGame();
+
+    // ---- 额外：键盘全局支持练习输入焦点 ----
+    // 为了更好的体验，点击页面任何地方聚焦到练习输入
+    document.addEventListener('click', function(e) {
+      if (e.target.closest('.card') && !e.target.closest('input') && !e.target.closest('button') && !e.target.closest(
+          'select')) {
+        // 轻触卡片可聚焦练习输入（但不强制）
+        const input = document.getElementById('practiceInput');
+        if (input) input.focus();
+      }
+    });
+
+    // 加载完成后聚焦练习输入
+    window.addEventListener('load', function() {
+      setTimeout(() => {
+        document.getElementById('practiceInput').focus();
+      }, 300);
+    });
+
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "初中数学知识点学习平台",
+  "description": "初中数学知识点学习 Web 应用，支持仪表盘与详情双视图切换、四大核心板块（数与代数、图形与几何、统计与概率、综合与实践）学习导航、多维度分类搜索及学习进度表导出功能。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
